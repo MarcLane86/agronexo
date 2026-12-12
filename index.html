@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Políticas de Seguridad Base (CSP & Referrer) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://images.unsplash.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <!-- SEO & Metadatos Institucionales -->
+  <title>AgroNexo | Consultoría Financiera para Empresas del Agro</title>
+  <meta name="description" content="Nos especializamos en ayudar a las empresas agropecuarias en Argentina a obtener herramientas dentro del ecosistema financiero: gestión eficiente, inversiones estratégicas y acceso al capital.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://agronexo.com.ar/">
+
+  <!-- Open Graph para compartir en WhatsApp / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AgroNexo | Soluciones Financieras para el Campo">
+  <meta property="og:description" content="Conectando la producción agrícola de manera sustentable con herramientas estratégicas del ecosistema financiero.">
+  <meta property="og:url" content="https://agronexo.com.ar/">
+  <meta property="og:locale" content="es_AR">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS (Arquitectura CSS Escalable)
+       ========================================================================== */
+    :root {
+      /* Paleta Institucional extraída de la presentación */
+      --color-brand-primary: #2b5329;     /* Verde Bosque Institucional */
+      --color-brand-dark: #1e3b1c;        /* Verde Profundo (Hover / Footer) */
+      --color-brand-accent: #52a447;      /* Verde Brote (Línea de acento y detalles) */
+      --color-brand-soft: #eef4ed;        /* Verde Niebla (Fondos suaves) */
+      
+      /* Neutros */
+      --color-surface-white: #ffffff;
+      --color-surface-light: #f7f9f7;
+      --color-text-primary: #1f2937;
+      --color-text-secondary: #4b5563;
+      --color-text-muted: #6b7280;
+      --color-border: #dce3dc;
+
+      /* Estados */
+      --color-success: #2b5329;
+      --color-error: #b91c1c;
+
+      /* Tipografía Nativa Moderna (Sin dependencias externas por privacidad/velocidad) */
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+      /* Espaciado y Layout */
+      --container-max: 1180px;
+      --header-height: 72px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --transition-base: 0.25s ease;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-text-primary);
+      background-color: var(--color-surface-white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Accesibilidad: Enlace para saltar al contenido */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--color-brand-primary);
+      color: var(--color-surface-white);
+      padding: 0.75rem 1.25rem;
+      z-index: 9999;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* ==========================================================================
+       3. BARRA DE NAVEGACIÓN (Fiel al encabezado verde de AgroNexo)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--color-brand-primary);
+      color: var(--color-surface-white);
+      height: var(--header-height);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .brand-logo {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-surface-white);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-logo__mark {
+      width: 10px;
+      height: 24px;
+      background-color: var(--color-brand-accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .main-nav__list {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .main-nav__link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      transition: color var(--transition-base);
+      padding: 0.25rem 0;
+      position: relative;
+    }
+
+    .main-nav__link:hover,
+    .main-nav__link:focus-visible {
+      color: #ffffff;
+    }
+
+    .main-nav__link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background-color: var(--color-brand-accent);
+      transition: width var(--transition-base);
+    }
+
+    .main-nav__link:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background-color: var(--color-surface-white);
+      color: var(--color-brand-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition-base), transform var(--transition-base);
+    }
+
+    .nav-cta:hover {
+      background-color: var(--color-brand-soft);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--color-surface-white);
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION ("Soluciones para el campo")
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--color-surface-white);
+      background-color: #1c3124;
+      background-image:
+        linear-gradient(180deg, rgba(16, 38, 24, 0.58) 0%, rgba(25, 45, 22, 0.68) 100%),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 5rem 1.5rem;
+    }
+
+    .hero__content {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .hero__eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      background-color: rgba(43, 83, 41, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__title {
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero__subtitle {
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 2.25rem;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      border: 2px solid transparent;
+    }
+
+    .btn--primary {
+      background-color: var(--color-brand-primary);
+      color: var(--color-surface-white);
+      border-color: var(--color-brand-primary);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--color-brand-dark);
+      border-color: var(--color-brand-dark);
+    }
+
+    .btn--outline-light {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--color-surface-white);
+      border-color: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn--outline-light:hover {
+      background-color: var(--color-surface-white);
+      color: var(--color-brand-primary);
+    }
+
+    /* ==========================================================================
+       5. BLOQUE INSTITUCIONAL: "Nuestro Enfoque"
+       ========================================================================== */
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section--light {
+      background-color: var(--color-surface-light);
+    }
+
+    .focus-banner {
+      background-color: var(--color-brand-primary);
+      color: var(--color-surface-white);
+      padding: 3.25rem 3rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 3.5rem;
+    }
+
+    .focus-banner__title {
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .focus-banner__quote {
+      border-left: 4px solid var(--color-brand-accent);
+      padding-left: 1.25rem;
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.95);
+      max-width: 820px;
+    }
+
+    /* ==========================================================================
+       6. SERVICIOS / PORTFOLIO DE SOLUCIONES FINANCIERAS
+       ========================================================================== */
+    .services-grid-top {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .service-card {
+      background-color: var(--color-surface-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--transition-base), transform var(--transition-base);
+    }
+
+    .service-card:hover {
+      border-color: var(--color-brand-accent);
+      transform: translateY(-2px);
+    }
+
+    .service-card__media {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--color-brand-soft);
+    }
+
+    .service-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-card__media img {
+      transform: scale(1.03);
+    }
+
+    .service-card__body {
+      padding: 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card__title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-brand-primary);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .service-card__text {
+      color: var(--color-text-secondary);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    /* Servicio Destacado Horizontal: Acceso al Capital */
+    .service-featured {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background-color: var(--color-surface-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .service-featured__body {
+      padding: 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .service-featured__tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-brand-accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-featured__media {
+      min-height: 300px;
+      background-color: var(--color-brand-soft);
+    }
+
+    .service-featured__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       7. FRANJA VISUAL AGROPECUARIA (Ganadería / Producción)
+       ========================================================================== */
+    .agro-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      background-color: var(--color-brand-soft);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .agro-strip__title {
+      font-size: 1.45rem;
+      color: var(--color-brand-primary);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .agro-strip__text {
+      color: var(--color-text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .agro-strip__highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .highlight-item {
+      background: var(--color-surface-white);
+      padding: 0.75rem 1rem;
+      border-left: 3px solid var(--color-brand-accent);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-brand-primary);
+    }
+
+    .agro-strip__image {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+    }
+
+    .agro-strip__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       8. CLIENTES QUE CONFÍAN EN AGRONEXO
+       ========================================================================== */
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+    }
+
+    .section-header__title {
+      font-size: clamp(1.65rem, 2.8vw, 2.1rem);
+      color: var(--color-text-primary);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header__subtitle {
+      color: var(--color-text-secondary);
+      font-size: 1.02rem;
+    }
+
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .client-tile {
+      background-color: var(--color-surface-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 124px;
+      transition: border-color var(--transition-base), background-color var(--transition-base);
+    }
+
+    .client-tile:hover {
+      border-color: var(--color-brand-primary);
+      background-color: var(--color-surface-light);
+    }
+
+    /* Representación tipográfica limpia lista para reemplazar por el PNG/SVG oficial */
+    .client-tile__logo-img {
+      max-height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .client-tile__name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--color-brand-primary);
+    }
+
+    .client-tile__sector {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* ==========================================================================
+       9. CONTACTO & CONSULTA CONFIDENCIAL
+       ========================================================================== */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info {
+      background-color: var(--color-brand-primary);
+      color: var(--color-surface-white);
+      padding: 2.75rem;
+      border-radius: var(--radius-md);
+    }
+
+    .contact-info__title {
+      font-size: 1.65rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .contact-info__desc {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 1.5rem;
+    }
+
+    .contact-meta__label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .contact-meta__value {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .contact-form {
+      background-color: var(--color-surface-white);
+      border: 1px solid var(--color-border);
+      padding: 2.5rem;
+      border-radius: var(--radius-md);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--color-text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-surface-white);
+      color: var(--color-text-primary);
+      transition: border-color var(--transition-base);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-brand-primary);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* Honeypot anti-spam oculto de lectores visuales */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-status--visible {
+      display: block;
+    }
+
+    .form-status--success {
+      background-color: var(--color-brand-soft);
+      color: var(--color-brand-primary);
+      border: 1px solid var(--color-brand-accent);
+    }
+
+    .form-status--error {
+      background-color: #fef2f2;
+      color: var(--color-error);
+      border: 1px solid #fecaca;
+    }
+
+    /* ==========================================================================
+       10. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--color-brand-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 3rem 0 2rem 0;
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 920px) {
+      .services-grid-top,
+      .service-featured,
+      .agro-strip,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .clients-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .focus-banner {
+        padding: 2.25rem 1.75rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .mobile-menu-btn {
+        display: inline-block;
+      }
+
+      .main-nav {
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        background-color: var(--color-brand-dark);
+        padding: 1.25rem 1.5rem;
+        display: none;
+        border-bottom: 2px solid var(--color-brand-accent);
+      }
+
+      .main-nav.is-open {
+        display: block;
+      }
+
+      .main-nav__list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .form-row,
+      .agro-strip__highlights,
+      .clients-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ENCABEZADO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo" aria-label="AgroNexo Inicio">
+        <span class="brand-logo__mark" aria-hidden="true"></span>
+        <span>AgroNexo</span>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">
+        Menú
+      </button>
+
+      <nav class="main-nav" id="primaryNav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a href="#enfoque" class="main-nav__link">Nuestro Enfoque</a></li>
+          <li><a href="#soluciones" class="main-nav__link">Soluciones</a></li>
+          <li><a href="#clientes" class="main-nav__link">Clientes</a></li>
+          <li><a href="#contacto" class="nav-cta">Agendar Consulta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- PORTADA / HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__content">
+        <span class="hero__eyebrow">Consultoría Financiera Agropecuaria</span>
+        <h1 id="hero-heading" class="hero__title">Soluciones para el campo</h1>
+        <p class="hero__subtitle">Conectando la producción agrícola de manera sustentable</p>
+        <div class="hero__actions">
+          <a href="#soluciones" class="btn btn--primary">Conocer Soluciones</a>
+          <a href="#contacto" class="btn btn--outline-light">Vincular mi Empresa</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUESTRO ENFOQUE & PORTFOLIO DE SERVICIOS -->
+    <section id="enfoque" class="section">
+      <div class="container">
+        <!-- Bloque Institucional Verde -->
+        <div class="focus-banner">
+          <h2 class="focus-banner__title">Nuestro Enfoque</h2>
+          <p class="focus-banner__quote">
+            Nos especializamos en ayudar a las empresas agropecuarias a obtener herramientas dentro del ecosistema financiero.
+          </p>
+        </div>
+
+        <!-- Ejes de Servicio -->
+        <div id="soluciones">
+          <div class="services-grid-top">
+            <!-- Pilar 1 -->
+            <article class="service-card">
+              <div class="service-card__media">
+                <!-- Reemplazar src por 'assets/img/tractor-atardecer.jpg' al subir imágenes locales -->
+                <img
+                  src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80"
+                  alt="Maquinaria agrícola trabajando en lotes productivos al atardecer"
+                  loading="lazy"
+                >
+              </div>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Gestión Eficiente</h3>
+                <p class="service-card__text">
+                  Exploramos soluciones de financiamiento diseñadas para acompañar el crecimiento de las empresas y el desarrollo de proyectos de mediano y largo plazo. Estructuramos alternativas que permiten diversificar riesgos y fortalecer la gestión financiera, con una mirada estratégica y sostenible.
+                </p>
+              </div>
+            </article>
+
+            <!-- Pilar 2 -->
+            <article class="service-card">
+              <div class="service-card__media">
+                <!-- Reemplazar src por 'assets/img/cultivos-surcos.jpg' al subir imágenes locales -->
+                <img
+                  src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80"
+                  alt="Surcos de cultivo agrícola planificados con precisión"
+                  loading="lazy"
+                >
+              </div>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Inversiones Estratégicas</h3>
+                <p class="service-card__text">
+                  Brindamos asesoramiento especializado en inversiones vinculadas a activos registrables, acompañando cada etapa del proceso para que las decisiones se ajusten a las necesidades y objetivos de cada empresa.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pilar 3: Destacado -->
+          <article class="service-featured">
+            <div class="service-featured__body">
+              <span class="service-featured__tag">Financiamiento Productivo</span>
+              <h3 class="service-card__title">Acceso al Capital</h3>
+              <p class="service-card__text">
+                Facilitamos el acceso al financiamiento que tu empresa necesita para avanzar: proyectos de inversión orientados a ampliar la capacidad productiva y generar crecimiento, como así también el capital de trabajo necesario para llevar adelante la actividad.
+              </p>
+            </div>
+            <div class="service-featured__media">
+              <!-- Reemplazar src por 'assets/img/planta-silos.jpg' al subir imágenes locales -->
+              <img
+                src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1000&q=80"
+                alt="Infraestructura agroindustrial y almacenamiento de granos"
+                loading="lazy"
+              >
+            </div>
+          </article>
+
+          <!-- Franja Integral Agro-Ganadera -->
+          <div class="agro-strip">
+            <div>
+              <h3 class="agro-strip__title">Acompañamiento en toda la cadena agroindustrial</h3>
+              <p class="agro-strip__text">
+                Entendemos los ciclos biológicos y comerciales del agro argentino, alineando los plazos financieros con los flujos reales de producción agrícola, ganadera y logística.
+              </p>
+              <div class="agro-strip__highlights">
+                <div class="highlight-item">Capital de Trabajo</div>
+                <div class="highlight-item">Activos Registrables</div>
+                <div class="highlight-item">Diversificación de Riesgo</div>
+                <div class="highlight-item">Proyectos de Inversión</div>
+              </div>
+            </div>
+            <div class="agro-strip__image">
+              <!-- Reemplazar src por 'assets/img/ganaderia-campo.jpg' al subir imágenes locales -->
+              <img
+                src="https://images.unsplash.com/photo-1545468800-85cc9bc6ecf7?auto=format&fit=crop&w=900&q=80"
+                alt="Producción ganadera extensiva en praderas argentinas"
+                loading="lazy"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTES / TRAYECTORIA -->
+    <section id="clientes" class="section section--light" aria-labelledby="clientes-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="clientes-heading" class="section-header__title">Clientes que han confiado en nuestros servicios</h2>
+          <p class="section-header__subtitle">
+            Acompañamos a establecimientos productivos, semilleros, empresas de transporte y grupos agroindustriales.
+          </p>
+        </div>
+
+        <!-- Grilla preparada para insertar las imágenes extraídas del PPT en /assets/clientes/ -->
+        <div class="clients-grid">
+          <div class="client-tile">
+            <span class="client-tile__name">TORRESI</span>
+            <span class="client-tile__sector">Agroindustria</span>
+          </div>
+          <div class="client-tile">
+            <span class="client-tile__name">AGseed</span>
+            <span class="client-tile__sector">Semillas &amp; Genética</span>
+          </div>
+          <div class="client-tile">
+            <span class="client-tile__name">Scilingo Hnos.</span>
+            <span class="client-tile__sector">Producción Agropecuaria</span>
+          </div>
+          <div class="client-tile">
+            <span class="client-tile__name">EL VASCO JUAN</span>
+            <span class="client-tile__sector">Transporte · Logística · Almacenamiento</span>
+          </div>
+          <div class="client-tile">
+            <span class="client-tile__name">EL GUAYABO</span>
+            <span class="client-tile__sector">Establecimiento Agropecuario</span>
+          </div>
+          <div class="client-tile">
+            <span class="client-tile__name">DON AVELINO</span>
+            <span class="client-tile__sector">Establecimiento Productivo</span>
+          </div>
+          <div class="client-tile">
+            <span class="client-tile__name">CTA</span>
+            <span class="client-tile__sector">Servicios &amp; Operaciones</span>
+          </div>
+          <div class="client-tile">
+            <span class="client-tile__name">GRUPO FERRARI</span>
+            <span class="client-tile__sector">Grupo Agroempresarial</span>
+          </div>
+          <div class="client-tile">
+            <span class="client-tile__name">TAFI PAMPA</span>
+            <span class="client-tile__sector">Producción Agrícola</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section" aria-labelledby="contacto-heading">
+      <div class="container contact-wrapper">
+        <div class="contact-info">
+          <h2 id="contacto-heading" class="contact-info__title">Evaluemos las alternativas para su empresa</h2>
+          <p class="contact-info__desc">
+            Coordine una conversación confidencial para analizar necesidades de capital de trabajo, proyectos de inversión o adquisición de activos registrables.
+          </p>
+          <div class="contact-meta">
+            <div>
+              <span class="contact-meta__label">Dominio Oficial</span>
+              <span class="contact-meta__value">agronexo.com.ar</span>
+            </div>
+            <div>
+              <span class="contact-meta__label">Correo Institucional</span>
+              <span class="contact-meta__value">consultas@agronexo.com.ar</span>
+            </div>
+            <div>
+              <span class="contact-meta__label">Alcance Operativo</span>
+              <span class="contact-meta__value">Empresas Agropecuarias · Argentina</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <!-- Honeypot Anti-Bot -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website_url">No completar este campo</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre" class="form-label">Nombre y Apellido *</label>
+              <input type="text" id="nombre" name="nombre" class="form-control" required maxlength="80" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="empresa" class="form-label">Empresa / Establecimiento *</label>
+              <input type="text" id="empresa" name="empresa" class="form-control" required maxlength="100" autocomplete="organization">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email" class="form-label">Correo Electrónico *</label>
+              <input type="email" id="email" name="email" class="form-control" required maxlength="120" autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="linea" class="form-label">Línea de Interés</label>
+              <select id="linea" name="linea" class="form-control">
+                <option value="Gestion Eficiente">Gestión Financiera Eficiente</option>
+                <option value="Inversiones Estrategicas">Inversiones en Activos Registrables</option>
+                <option value="Acceso al Capital">Acceso al Capital / Capital de Trabajo</option>
+                <option value="Consulta General">Consulta Integral</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje" class="form-label">Breve descripción de su necesidad *</label>
+            <textarea id="mensaje" name="mensaje" class="form-control" required maxlength="800"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary" style="width: 100%;">
+            Solicitar Asesoramiento
+          </button>
+
+          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color: #ffffff; font-size: 1.15rem;">AgroNexo</strong>
+          <p style="margin-top: 0.25rem;">Consultoría financiera estratégica para empresas del sector agropecuario.</p>
+        </div>
+        <div>
+          <a href="#enfoque" style="margin-right: 1.25rem;">Enfoque</a>
+          <a href="#soluciones" style="margin-right: 1.25rem;">Soluciones</a>
+          <a href="#clientes" style="margin-right: 1.25rem;">Clientes</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> AgroNexo. Todos los derechos reservados.</span>
+        <span>Argentina · agronexo.com.ar</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT MODULAR Y SEGURO (IIFE + Prevención estricta de DOM XSS) -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Año dinámico seguro utilizando textContent (nunca innerHTML)
+      var yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Control accesible del menú móvil
+      var menuBtn = document.getElementById('menuToggle');
+      var nav = document.getElementById('primaryNav');
+
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', function () {
+          var isOpen = nav.classList.toggle('is-open');
+          menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        // Cerrar menú al seleccionar una sección en móvil
+        var navLinks = nav.querySelectorAll('a');
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            nav.classList.remove('is-open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Sanitizador básico de entrada de texto (elimina etiquetas y caracteres de control)
+      function sanitizePlainText(value) {
+        if (typeof value !== 'string') return '';
+        return value.replace(/[<>]/g, '').trim();
+      }
+
+      // Validación segura del formulario de contacto
+      var form = document.getElementById('contactForm');
+      var statusBox = document.getElementById('formStatus');
+
+      function renderStatus(message, isError) {
+        if (!statusBox) return;
+        statusBox.textContent = message; // textContent previene ejecución XSS
+        statusBox.className = 'form-status form-status--visible ' +
+          (isError ? 'form-status--error' : 'form-status--success');
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          // Verificación Honeypot anti-bots
+          var honey = document.getElementById('website_url');
+          if (honey && honey.value !== '') {
+            return;
+          }
+
+          var nombre = sanitizePlainText(document.getElementById('nombre').value);
+          var empresa = sanitizePlainText(document.getElementById('empresa').value);
+          var email = sanitizePlainText(document.getElementById('email').value);
+          var linea = sanitizePlainText(document.getElementById('linea').value);
+          var mensaje = sanitizePlainText(document.getElementById('mensaje').value);
+
+          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+          if (!nombre || !empresa || !mensaje) {
+            renderStatus('Por favor, complete todos los campos obligatorios marcados con asterisco.', true);
+            return;
+          }
+
+          if (!emailPattern.test(email)) {
+            renderStatus('Por favor, ingrese una dirección de correo electrónico válida.', true);
+            return;
+          }
+
+          // Construcción segura de mailto codificado (escalable a endpoint API / Backend)
+          var subject = encodeURIComponent('Consulta Web AgroNexo - ' + empresa + ' (' + linea + ')');
+          var body = encodeURIComponent(
+            'Nombre: ' + nombre + '\n' +
+            'Empresa: ' + empresa + '\n' +
+            'Correo: ' + email + '\n' +
+            'Línea de interés: ' + linea + '\n\n' +
+            'Mensaje:\n' + mensaje
+          );
+
+          renderStatus('Gracias, ' + nombre + '. Estamos abriendo su cliente de correo para enviar la consulta a AgroNexo. También puede escribirnos directamente a consultas@agronexo.com.ar.', false);
+          window.location.href = 'mailto:consultas@agronexo.com.ar?subject=' + subject + '&body=' + body;
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
